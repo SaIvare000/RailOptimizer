@@ -1,0 +1,9 @@
+{
+  "from": "city:guangzhou",
+  "to": "city:wuhan",
+  "depart_from": 29944800,
+  "depart_to": 29945040,
+  "arrive_from": 29944800,
+  "arrive_to": 29945520,
+  "people": 1
+}

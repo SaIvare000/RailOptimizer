@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailOptimizer · 12306 查询</title>
+<link rel="stylesheet" href="/portable.css">
+<script type="module" src="/portable.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true">R</span>RailOptimizer</div><a class="mode" href="/">行程优化</a></div></header>
+<main class="wrap">
+<section class="intro"><h1>铁路余票查询</h1><p>按实际乘车日期查询两站之间的直达车次、席别、票价和余量。</p></section>
+<form id="search">
+  <div class="fields">
+    <label>出发站<input id="from" list="stations" value="北京南" maxlength="30" required autocomplete="off" placeholder="常用站或三字母代码"></label>
+    <button id="swap" type="button" title="交换车站" aria-label="交换车站">⇄</button>
+    <label>到达站<input id="to" list="stations" value="上海虹桥" maxlength="30" required autocomplete="off" placeholder="常用站或三字母代码"></label>
+    <label>乘车日期<input id="date" type="date" required></label>
+    <button id="submit" type="submit">查询余票</button>
+  </div>
+  <datalist id="stations"></datalist>
+  <p class="form-note">北京时间 · 输入常用站名或 12306 三字母车站代码，例如 VNP。</p>
+</form>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="results" aria-label="查询结果" hidden>
+  <div class="result-head"><div><h2 id="route"></h2><p id="as-of"></p></div>
+    <label>排序<select id="sort"><option value="departure">出发时间</option><option value="duration">用时最短</option><option value="price">已知最低可售票价</option></select></label>
+  </div>
+  <div id="trips"></div>
+</section>
+</main>
+<footer class="wrap">余票与票价随查询时点变化，购票请通过铁路12306。</footer>
+</body>
+</html>

@@ -1,0 +1,1195 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RailOptimizer",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "检查服务与数据源",
+        "responses": {
+          "200": {
+            "description": "检查服务与数据源",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations": {
+      "get": {
+        "summary": "搜索车站或城市",
+        "responses": {
+          "200": {
+            "description": "搜索车站或城市",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Place"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/v1/search": {
+      "post": {
+        "summary": "同步搜索",
+        "responses": {
+          "200": {
+            "description": "同步搜索",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchQuery"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs": {
+      "post": {
+        "summary": "异步搜索",
+        "responses": {
+          "202": {
+            "description": "异步搜索",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "job_id"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchQuery"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "读取查询结果",
+        "responses": {
+          "200": {
+            "description": "读取查询结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "请求取消",
+        "responses": {
+          "200": {
+            "description": "请求取消",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "job_id": {
+                      "type": "string"
+                    },
+                    "cancellation_requested": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "job_id",
+                    "cancellation_requested"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/jobs/{id}/events": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "订阅查询进度",
+        "responses": {
+          "200": {
+            "description": "订阅查询进度",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rerank": {
+      "post": {
+        "summary": "重排已缓存可行方案",
+        "responses": {
+          "200": {
+            "description": "重排已缓存可行方案",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RerankResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "请求失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RerankQuery"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Weights": {
+        "type": "array",
+        "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "minItems": 10,
+        "maxItems": 10
+      },
+      "Vector": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 10,
+        "maxItems": 10
+      },
+      "Preferences": {
+        "type": "object",
+        "properties": {
+          "weights": {
+            "$ref": "#/components/schemas/Weights"
+          },
+          "seat_rank": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "max_downgrade_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10080
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "preferred_departure": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 75000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seat_position": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "SearchQuery": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depart_from": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 75000000,
+            "description": "Unix epoch 分钟"
+          },
+          "depart_to": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 75000000,
+            "description": "Unix epoch 分钟"
+          },
+          "arrive_from": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 75000000,
+            "description": "Unix epoch 分钟"
+          },
+          "arrive_to": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 75000000,
+            "description": "Unix epoch 分钟"
+          },
+          "max_price_fen": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000000000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_transfers": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6,
+            "default": 1
+          },
+          "max_segments": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "default": 3
+          },
+          "min_transfer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1440,
+            "default": 15
+          },
+          "train_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "seat_classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allow_standing": {
+            "type": "boolean",
+            "default": false
+          },
+          "allow_cross_station": {
+            "type": "boolean",
+            "default": false
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 99,
+            "default": 1
+          },
+          "deadline_ms": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30000,
+            "default": 5000
+          },
+          "budget_requests": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000,
+            "default": 24
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "deep",
+              "fast"
+            ],
+            "default": "deep"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "depart_from",
+          "depart_to",
+          "arrive_from",
+          "arrive_to"
+        ]
+      },
+      "Status": {
+        "type": "string",
+        "enum": [
+          "verified",
+          "unknown",
+          "expired",
+          "unavailable"
+        ]
+      },
+      "OfferKey": {
+        "type": "object",
+        "properties": {
+          "trip_id": {
+            "type": "string"
+          },
+          "service_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "board_seq": {
+            "type": "integer"
+          },
+          "alight_seq": {
+            "type": "integer"
+          },
+          "seat_class": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip_id",
+          "service_date",
+          "board_seq",
+          "alight_seq",
+          "seat_class"
+        ]
+      },
+      "Stock": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "available",
+                  "at_least"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "count"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "unavailable"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        ]
+      },
+      "Transfer": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "min_duration": {
+            "type": "integer"
+          },
+          "cost_fen": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "min_duration",
+          "cost_fen",
+          "source"
+        ]
+      },
+      "Leg": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/OfferKey"
+          },
+          "train_no": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "from_name": {
+            "type": "string"
+          },
+          "to_name": {
+            "type": "string"
+          },
+          "depart": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "arrive": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "people": {
+            "type": "integer"
+          },
+          "price_fen": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stock": {
+            "$ref": "#/components/schemas/Stock"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transfer_buffer": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cross_station": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Transfer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "possible_seat_change": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "train_no",
+          "from",
+          "to",
+          "from_name",
+          "to_name",
+          "depart",
+          "arrive",
+          "people",
+          "price_fen",
+          "stock",
+          "status",
+          "observed_at",
+          "expires_at",
+          "source",
+          "transfer_buffer",
+          "cross_station",
+          "possible_seat_change"
+        ]
+      },
+      "Itinerary": {
+        "type": "object",
+        "properties": {
+          "objectives": {
+            "$ref": "#/components/schemas/Vector"
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Leg"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "total_price_fen": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "objectives",
+          "legs",
+          "status",
+          "total_price_fen",
+          "score"
+        ]
+      },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "snapshot": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "snapshot_observed_at": {
+            "type": "integer"
+          },
+          "as_of": {
+            "type": "integer"
+          },
+          "verified_candidates": {
+            "type": "integer"
+          },
+          "pending_candidates": {
+            "type": "integer"
+          },
+          "blocked_opportunities": {
+            "type": "integer"
+          },
+          "pareto_certified": {
+            "type": "boolean"
+          },
+          "weighted_certified": {
+            "type": "boolean"
+          },
+          "approximate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "snapshot",
+          "source",
+          "simulated",
+          "snapshot_observed_at",
+          "as_of",
+          "verified_candidates",
+          "pending_candidates",
+          "blocked_opportunities",
+          "pareto_certified",
+          "weighted_certified",
+          "approximate"
+        ]
+      },
+      "Stats": {
+        "type": "object",
+        "properties": {
+          "labels_generated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "labels_pruned": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "candidate_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "provider_requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cache_hits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cache_misses": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unavailable_edges": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "compute_ms": {
+            "type": "number"
+          },
+          "network_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "labels_generated",
+          "labels_pruned",
+          "candidate_count",
+          "provider_requests",
+          "cache_hits",
+          "cache_misses",
+          "unavailable_edges",
+          "compute_ms",
+          "network_ms"
+        ]
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "itineraries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Itinerary"
+            }
+          },
+          "pending": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Itinerary"
+            }
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/Stats"
+          },
+          "termination": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "timeout",
+              "cancelled",
+              "fast_limit",
+              "request_budget",
+              "source_unavailable",
+              "snapshot_incomplete"
+            ]
+          }
+        },
+        "required": [
+          "itineraries",
+          "pending",
+          "coverage",
+          "stats",
+          "termination"
+        ]
+      },
+      "JobResult": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/SearchResult"
+          }
+        },
+        "required": [
+          "job_id",
+          "result"
+        ]
+      },
+      "RerankQuery": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/Weights"
+          }
+        },
+        "required": [
+          "job_id",
+          "weights"
+        ]
+      },
+      "RerankResult": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "const": "cached_verified_only"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "integer"
+          },
+          "itineraries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Itinerary"
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "snapshot",
+          "as_of",
+          "itineraries"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "snapshot": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "simulated": {
+            "type": "boolean"
+          },
+          "observed_at": {
+            "type": "integer"
+          },
+          "provider": {
+            "type": "object",
+            "properties": {
+              "live": {
+                "type": "boolean"
+              },
+              "state": {
+                "type": "string"
+              },
+              "requests_sent": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "live",
+              "state",
+              "requests_sent"
+            ]
+          },
+          "demo_query": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchQuery"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "station_count": {
+            "type": "integer"
+          },
+          "trip_count": {
+            "type": "integer"
+          },
+          "suggested_query": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SearchQuery"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ok",
+          "snapshot",
+          "source",
+          "simulated",
+          "observed_at",
+          "provider",
+          "demo_query",
+          "station_count",
+          "trip_count",
+          "suggested_query"
+        ]
+      },
+      "Place": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "city",
+              "station"
+            ]
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "city",
+          "kind"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "railopt-journey"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+railopt-core.workspace = true
+railopt-data.workspace = true
+railopt-provider.workspace = true
+serde.workspace = true

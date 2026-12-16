@@ -1,0 +1,852 @@
+{
+  "version": "demo-2026-12-08-v1",
+  "source": "RailOpt 自制冻结示例",
+  "simulated": true,
+  "observed_at": 1796684400,
+  "stations": [
+    {
+      "id": "GZS",
+      "city_id": "guangzhou",
+      "city": "广州",
+      "name": "广州南",
+      "code": "GZS"
+    },
+    {
+      "id": "GZB",
+      "city_id": "guangzhou",
+      "city": "广州",
+      "name": "广州北",
+      "code": "GZB"
+    },
+    {
+      "id": "CSS",
+      "city_id": "changsha",
+      "city": "长沙",
+      "name": "长沙南",
+      "code": "CSS"
+    },
+    {
+      "id": "CSZ",
+      "city_id": "changsha",
+      "city": "长沙",
+      "name": "长沙站",
+      "code": "CSZ"
+    },
+    {
+      "id": "WUH",
+      "city_id": "wuhan",
+      "city": "武汉",
+      "name": "武汉站",
+      "code": "WUH"
+    },
+    {
+      "id": "HKO",
+      "city_id": "wuhan",
+      "city": "武汉",
+      "name": "汉口",
+      "code": "HKO"
+    },
+    {
+      "id": "YYE",
+      "city_id": "yueyang",
+      "city": "岳阳",
+      "name": "岳阳东",
+      "code": "YYE"
+    },
+    {
+      "id": "SZZ",
+      "city_id": "shenzhen",
+      "city": "深圳",
+      "name": "深圳北",
+      "code": "SZZ"
+    },
+    {
+      "id": "GZN",
+      "city_id": "demo",
+      "city": "示例城",
+      "name": "广州南",
+      "code": "X00"
+    }
+  ],
+  "trips": [
+    {
+      "trip_id": "fast",
+      "service_date": "2026-12-08",
+      "train_no": "G901",
+      "kind": "G",
+      "seats": [
+        "first",
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944820,
+          "dep_abs": 29944820
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29945006,
+          "dep_abs": 29945006
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "split",
+      "service_date": "2026-12-08",
+      "train_no": "G905",
+      "kind": "G",
+      "seats": [
+        "first",
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944865,
+          "dep_abs": 29944865
+        },
+        {
+          "station_id": "CSS",
+          "seq": 1,
+          "arr_abs": 29944977,
+          "dep_abs": 29944982
+        },
+        {
+          "station_id": "WUH",
+          "seq": 2,
+          "arr_abs": 29945096,
+          "dep_abs": 29945096
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "feeder",
+      "service_date": "2026-12-08",
+      "train_no": "D811",
+      "kind": "D",
+      "seats": [
+        "second",
+        "standing"
+      ],
+      "stops": [
+        {
+          "station_id": "GZB",
+          "seq": 0,
+          "arr_abs": 29944895,
+          "dep_abs": 29944895
+        },
+        {
+          "station_id": "CSS",
+          "seq": 1,
+          "arr_abs": 29945042,
+          "dep_abs": 29945042
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "onward",
+      "service_date": "2026-12-08",
+      "train_no": "G312",
+      "kind": "G",
+      "seats": [
+        "first",
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "CSS",
+          "seq": 0,
+          "arr_abs": 29945067,
+          "dep_abs": 29945067
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29945177,
+          "dep_abs": 29945177
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "cross",
+      "service_date": "2026-12-08",
+      "train_no": "D275",
+      "kind": "D",
+      "seats": [
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "CSZ",
+          "seq": 0,
+          "arr_abs": 29945115,
+          "dep_abs": 29945115
+        },
+        {
+          "station_id": "HKO",
+          "seq": 1,
+          "arr_abs": 29945245,
+          "dep_abs": 29945245
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "comfort",
+      "service_date": "2026-12-08",
+      "train_no": "G121",
+      "kind": "G",
+      "seats": [
+        "business",
+        "first"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944955,
+          "dep_abs": 29944955
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29945145,
+          "dep_abs": 29945145
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "unknown",
+      "service_date": "2026-12-08",
+      "train_no": "G003",
+      "kind": "G",
+      "seats": [
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944813,
+          "dep_abs": 29944813
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29944980,
+          "dep_abs": 29944980
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "expired",
+      "service_date": "2026-12-08",
+      "train_no": "G005",
+      "kind": "G",
+      "seats": [
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944849,
+          "dep_abs": 29944849
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29945035,
+          "dep_abs": 29945035
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "night",
+      "service_date": "2026-12-08",
+      "train_no": "K315",
+      "kind": "K",
+      "seats": [
+        "sleeper"
+      ],
+      "stops": [
+        {
+          "station_id": "GZB",
+          "seq": 0,
+          "arr_abs": 29945700,
+          "dep_abs": 29945700
+        },
+        {
+          "station_id": "YYE",
+          "seq": 1,
+          "arr_abs": 29945835,
+          "dep_abs": 29945840
+        },
+        {
+          "station_id": "WUH",
+          "seq": 2,
+          "arr_abs": 29945955,
+          "dep_abs": 29945955
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "night",
+      "service_date": "2026-12-09",
+      "train_no": "K315",
+      "kind": "K",
+      "seats": [
+        "sleeper"
+      ],
+      "stops": [
+        {
+          "station_id": "GZB",
+          "seq": 0,
+          "arr_abs": 29947140,
+          "dep_abs": 29947140
+        },
+        {
+          "station_id": "YYE",
+          "seq": 1,
+          "arr_abs": 29947275,
+          "dep_abs": 29947280
+        },
+        {
+          "station_id": "WUH",
+          "seq": 2,
+          "arr_abs": 29947395,
+          "dep_abs": 29947395
+        }
+      ],
+      "cancelled": false
+    },
+    {
+      "trip_id": "cancelled",
+      "service_date": "2026-12-08",
+      "train_no": "G001",
+      "kind": "G",
+      "seats": [
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "GZS",
+          "seq": 0,
+          "arr_abs": 29944810,
+          "dep_abs": 29944810
+        },
+        {
+          "station_id": "WUH",
+          "seq": 1,
+          "arr_abs": 29944970,
+          "dep_abs": 29944970
+        }
+      ],
+      "cancelled": true
+    },
+    {
+      "trip_id": "south",
+      "service_date": "2026-12-08",
+      "train_no": "G001",
+      "kind": "G",
+      "seats": [
+        "second"
+      ],
+      "stops": [
+        {
+          "station_id": "SZZ",
+          "seq": 0,
+          "arr_abs": 29944740,
+          "dep_abs": 29944740
+        },
+        {
+          "station_id": "GZS",
+          "seq": 1,
+          "arr_abs": 29944785,
+          "dep_abs": 29944790
+        },
+        {
+          "station_id": "CSS",
+          "seq": 2,
+          "arr_abs": 29944900,
+          "dep_abs": 29944900
+        }
+      ],
+      "cancelled": false
+    }
+  ],
+  "offers": [
+    {
+      "key": {
+        "trip_id": "fast",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 6
+      },
+      "price_fen": 76800,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "fast",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 8
+      },
+      "price_fen": 51500,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 5
+      },
+      "price_fen": 21000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 2,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": 63000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 2,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": 43000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 1,
+        "alight_seq": 2,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 4
+      },
+      "price_fen": 18500,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "split",
+        "service_date": "2026-12-08",
+        "board_seq": 1,
+        "alight_seq": 2,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 1
+      },
+      "price_fen": 17000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "feeder",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 14
+      },
+      "price_fen": 17300,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "feeder",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "standing"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 10
+      },
+      "price_fen": 15800,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "onward",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 4
+      },
+      "price_fen": 21200,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "onward",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 12
+      },
+      "price_fen": 15100,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "cross",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 14
+      },
+      "price_fen": 12000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "comfort",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "business"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 4
+      },
+      "price_fen": 109800,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "comfort",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "first"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 8
+      },
+      "price_fen": 73400,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "unknown",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "unknown"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "expired",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 3
+      },
+      "price_fen": 35000,
+      "observed_at": 1796684280,
+      "expires_at": 1796684400,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 2,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 8
+      },
+      "price_fen": 24400,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-08",
+        "board_seq": 1,
+        "alight_seq": 2,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 8
+      },
+      "price_fen": 9800,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-09",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-09",
+        "board_seq": 0,
+        "alight_seq": 2,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 4
+      },
+      "price_fen": 25300,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "night",
+        "service_date": "2026-12-09",
+        "board_seq": 1,
+        "alight_seq": 2,
+        "seat_class": "sleeper"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "cancelled",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 10
+      },
+      "price_fen": 100,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "south",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 1,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 6
+      },
+      "price_fen": 8200,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "south",
+        "service_date": "2026-12-08",
+        "board_seq": 0,
+        "alight_seq": 2,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "available",
+        "count": 8
+      },
+      "price_fen": 29000,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    },
+    {
+      "key": {
+        "trip_id": "south",
+        "service_date": "2026-12-08",
+        "board_seq": 1,
+        "alight_seq": 2,
+        "seat_class": "second"
+      },
+      "stock": {
+        "kind": "unavailable"
+      },
+      "price_fen": null,
+      "observed_at": 1796684280,
+      "expires_at": 1796770800,
+      "source": "RailOpt 模拟报价"
+    }
+  ],
+  "transfers": [
+    {
+      "from": "CSS",
+      "to": "CSZ",
+      "min_duration": 38,
+      "cost_fen": 600,
+      "source": "合成地面接驳时间，仅供离线演示"
+    }
+  ]
+}

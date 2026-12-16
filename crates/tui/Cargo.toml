@@ -1,0 +1,26 @@
+[package]
+name = "railopt-tui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "railoptimizer"
+path = "src/main.rs"
+
+[dependencies]
+chrono.workspace = true
+railopt-core.workspace = true
+railopt-data.workspace = true
+railopt-journey.workspace = true
+railopt-provider.workspace = true
+ratatui = { version = "=0.30.2", default-features = false, features = ["crossterm"] }
+crossterm = "0.29"
+unicode-width = "0.2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots"] }
+tokio = { version = "1", features = ["rt", "time"] }
+serde_json.workspace = true
+ring = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Registry", "Win32_Storage_FileSystem"] }
