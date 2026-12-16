@@ -1279,7 +1279,7 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "railopt-api"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "axum",
  "chrono",
@@ -1296,7 +1296,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-bench"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "railopt-core",
  "railopt-data",
@@ -1306,7 +1306,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-core"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "serde",
@@ -1314,7 +1314,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-data"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "csv",
@@ -1326,7 +1326,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-journey"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "railopt-core",
@@ -1337,7 +1337,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-provider"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "railopt-core",
@@ -1351,7 +1351,7 @@ dependencies = [
 
 [[package]]
 name = "railopt-tui"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "chrono",
  "crossterm",
