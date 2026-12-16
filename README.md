@@ -578,6 +578,24 @@ cargo zigbuild --locked --release --target x86_64-pc-windows-gnu -p railopt-tui
 - [发布准备](docs/publication.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 - [算法说明](ALGORITHM.md) · [基准测试](BENCHMARK.md) · [实现取舍](DECISIONS.md)
 
+## 致谢（Credits）
+
+感谢以下数据提供者和社区服务。
+
+| 来源 | 在 RailOptimizer 中的用途 |
+| --- | --- |
+| Jeremy Gao（wensimehrp）维护的 [Chinese Railway GTFS](https://github.com/wensimehrp/chinese-railway-gtfs) | 提供中国铁路时刻表，供本地行程搜索使用。数据采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。 |
+| [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) | 提供上述 GTFS 中的车站坐标，用于绘制行程示意图。 |
+| [GH-Proxy](https://gh-proxy.org/) | 当从 GitHub 直接下载时刻表遇到连接失败、超时或中断时，提供备用下载服务。 |
+
+RailOptimizer 导入时会转换数据格式、修正部分车站电报码并跳过无效车次。详见[数据来源与更新](docs/GTFS.md)和[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+## 参考文献（References）
+
+Daniel Delling, Thomas Pajor, Renato F. Werneck (2015). [Round-Based Public Transit Routing](https://doi.org/10.1287/trsc.2014.0534). *Transportation Science*, 49(3), 591–604.
+
+RailOptimizer 的[时刻表搜索](crates/journey/src/timetable.rs)借鉴了论文中 RAPTOR 按换乘次数分轮搜索的思路。[多目标求解器](crates/core/src/search.rs)参考了其多目标扩展 McRAPTOR，在每轮保留用时、票价等方面各有优势的方案。两部分均由本项目独立实现，详见[算法原理](#算法原理)与[实现取舍](DECISIONS.md)。
+
 ## 许可证
 
 Copyright © 2026 RailOptimizer contributors
