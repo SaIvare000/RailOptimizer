@@ -207,7 +207,7 @@ AI 工具可固定调用 `./RailOptimizer.exe search --stdin`，将下面的 JSO
 把一个方案写成有序票段序列 $P=(e_1,\ldots,e_m)$。每一段都要选定列车实例 $r_k$、上车站序 $i_k$、下车站序 $j_k$ 和席别 $c_k$。
 
 ```math
-e_k=(r_k,i_k,j_k,c_k),\qquad i_k<j_k,\qquad 1\le k\le m
+e_k=(r_k,i_k,j_k,c_k),\qquad i_k \lt j_k,\qquad 1\le k\le m
 ```
 
 列车实例由内部车次 ID 和始发运营日共同确定。令 $u_k,v_k$ 表示上下车站， $d_k,a_k$ 表示绝对出发和到达分钟， $p_k$ 表示单人票价（分）。这套记号对应 [OfferKey 与 Leg](crates/core/src/model.rs)。程序沿票段逐步扩展路径，每步同时检查以下条件。
@@ -226,7 +226,7 @@ a_{\min}\le a_m\le a_{\max}
 
 ```math
 \begin{aligned}
-v_k &= u_{k+1}, \qquad 1\le k<m \\
+v_k &= u_{k+1}, \qquad 1\le k \lt m \\
 x_k=0 &\Rightarrow j_k=i_{k+1} \\
 x_k=1 &\Rightarrow d_{k+1}-a_k\ge\tau \\
 T &= \sum_{k=1}^{m-1}x_k\le K,\qquad 1\le m\le M
@@ -240,7 +240,7 @@ T &= \sum_{k=1}^{m-1}x_k\le K,\qquad 1\le m\le M
 ```math
 \begin{aligned}
 c_k &\in C,\qquad q_k\ge n,\qquad
-t_k^{\mathrm{obs}}\le t<t_k^{\mathrm{exp}} \\
+t_k^{\mathrm{obs}}\le t \lt t_k^{\mathrm{exp}} \\
 F(P) &= n\sum_{k=1}^{m}p_k\le B
 \end{aligned}
 ```
